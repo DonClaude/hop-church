@@ -16,13 +16,20 @@ const menu = [
 ];
 
 // Emblem + "HOUSE OF PRAYER / CHURCH", set like the HOP Worship wordmark.
+// Emblem + "House of / PRAYER / — CHURCH —", lettered like the logo on houseofprayer.org
+// (Open Sans Light, Oswald Light, Open Sans SemiBold).
 function Logo({ light = false, onClick }) {
   return (
-    <Link to="/" onClick={onClick} className="flex items-center gap-3.5 flex-shrink-0" aria-label="House of Prayer Church, home">
-      <img src={LOGO_URL} alt="" className="w-11 h-11 sm:w-[50px] sm:h-[50px] object-contain" />
-      <span className="leading-none flex flex-col gap-[5px]">
-        <span className="headline text-[21px] sm:text-[24px] tracking-[0.01em]">House of Prayer</span>
-        <span className={`font-sans text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] ${light ? "text-white/80" : "text-oxblood"}`}>Church</span>
+    <Link to="/" onClick={onClick} className="flex items-center gap-3 sm:gap-3.5 flex-shrink-0" aria-label="House of Prayer Church, home">
+      <img src={LOGO_URL} alt="" className="w-11 h-11 sm:w-[52px] sm:h-[52px] object-contain" />
+      <span className="inline-flex flex-col items-stretch leading-none" aria-hidden="true">
+        <span className="font-['Open_Sans_Variable'] font-light text-[15px] sm:text-[17px] leading-none tracking-[0.005em]">House of</span>
+        <span className="font-['Oswald_Variable'] font-light text-[24px] sm:text-[28px] leading-[0.95] tracking-[0.02em] -mt-[1px]">PRAYER</span>
+        <span className="flex items-center gap-1.5 mt-[2px]">
+          <span className={`h-px flex-1 ${light ? "bg-white/80" : "bg-ink/70"}`} />
+          <span className="font-['Open_Sans_Variable'] font-semibold text-[9px] sm:text-[10px] tracking-[0.04em]">CHURCH</span>
+          <span className={`h-px flex-1 ${light ? "bg-white/80" : "bg-ink/70"}`} />
+        </span>
       </span>
     </Link>
   );
@@ -35,7 +42,7 @@ export default function Layout({ children }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.75);
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight - 100);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

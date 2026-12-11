@@ -7,6 +7,8 @@ import "@fontsource-variable/newsreader/opsz-italic.css";
 import "@fontsource-variable/hanken-grotesk/wght.css";
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/geist";
+import "@fontsource-variable/open-sans";
+import "@fontsource-variable/oswald";
 import App from "./App";
 import "./index.css";
 

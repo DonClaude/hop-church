@@ -24,32 +24,31 @@ export default function Home() {
         <HeroVideo />
         <div className="absolute inset-0 bg-black/50" />
 
-        <div className="relative flex-1 flex flex-col items-center justify-center text-center px-5 pt-[84px]">
-          <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
-            className="font-sans font-bold uppercase tracking-[0.3em] text-[11px] sm:text-[13px] text-white/90">
-            Waterbury, Connecticut
-          </motion.p>
-          <h1 className="mt-5 sm:mt-6 font-modern font-semibold tracking-[-0.05em] leading-[0.92] text-[64px] sm:text-[104px] lg:text-[clamp(104px,10.5vw,168px)]">
-            <MaskLine delay={0.2}>Welcome home.</MaskLine>
-          </h1>
-          <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
-            className="mt-6 sm:mt-8 max-w-[1000px] font-sans font-bold uppercase tracking-[0.3em] leading-[1.7] text-[12px] sm:text-[14px] lg:text-[clamp(14px,1.3vw,19px)]">
-            A church for all nations, going to all the nations.
-          </motion.p>
+        <div className="relative flex-1 flex flex-col justify-end w-full px-5 sm:px-8 lg:px-12 pt-[110px] pb-12 sm:pb-16">
+          <h1 className="sr-only">House of Prayer Church, Waterbury, Connecticut</h1>
+          <motion.figure initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
+            className="max-w-[60rem]">
+            <blockquote className="relative pl-6 sm:pl-10 border-l-4 border-oxblood font-modern font-semibold text-[#F3E6E8] text-[34px] sm:text-[52px] lg:text-[clamp(56px,5vw,80px)] leading-[1.05] tracking-[-0.035em] [text-wrap:balance]">
+              “A church for all nations, going to all the nations.”
+            </blockquote>
+            <figcaption className="mt-5 pl-6 sm:pl-10 font-sans font-bold uppercase tracking-[0.3em] text-[11px] sm:text-[12px] text-white/75">
+              Waterbury, CT, USA
+            </figcaption>
+          </motion.figure>
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.7, ease: EASE }}
-            className="mt-8 sm:mt-10 flex flex-wrap justify-center gap-3">
-            <Link to="/plan-your-visit" className="btn-red">Plan your visit</Link>
-            <Link to="/watch" className="btn-ghost-light bg-white/10">Watch online</Link>
+            className="mt-8 sm:mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="flex flex-wrap gap-3">
+              <Link to="/plan-your-visit" className="btn-red">Plan your visit</Link>
+              <Link to="/watch" className="btn-ghost-light bg-white/10">Watch online</Link>
+            </div>
+            <p className="font-sans font-bold uppercase tracking-[0.3em] text-[10px] sm:text-[12px] text-white/70">
+              Join us Sundays at 9:00 and 11:15 AM
+            </p>
           </motion.div>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.9, delay: 0.9, ease: EASE }}
-            className="mt-7 font-sans font-bold uppercase tracking-[0.3em] text-[10px] sm:text-[12px] lg:text-[13px] text-white/70">
-            Join us Sundays at 9:00 and 11:15 AM
-          </motion.p>
         </div>
 
         <div className="relative w-full px-5 sm:px-8 lg:px-12 pb-6 sm:pb-8 flex flex-wrap justify-between gap-x-6 gap-y-2 font-sans font-bold uppercase tracking-[0.3em] text-[10px] sm:text-[12px] text-white/80">
-          <span>Sundays 9:00 + 11:15 AM</span>
-          <a href={church.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">1245 Thomaston Avenue</a>
+          <a href={church.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white sm:ml-auto">1245 Thomaston Avenue, Waterbury</a>
         </div>
       </section>
 
