@@ -24,20 +24,20 @@ export default function Home() {
         <HeroVideo />
         <div className="absolute inset-0 bg-black/50" />
 
-        <div className="relative flex-1 flex flex-col justify-end w-full px-5 sm:px-8 lg:px-12 pt-[110px] pb-12 sm:pb-16">
+        <div className="relative flex-1 flex flex-col justify-center items-center text-center w-full px-5 sm:px-8 lg:px-12 pt-[110px] pb-8">
           <h1 className="sr-only">House of Prayer Church, Waterbury, Connecticut</h1>
           <motion.figure initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
-            className="max-w-[60rem]">
-            <blockquote className="relative pl-6 sm:pl-10 border-l-4 border-oxblood font-modern font-semibold text-[#F3E6E8] text-[34px] sm:text-[52px] lg:text-[clamp(56px,5vw,80px)] leading-[1.05] tracking-[-0.035em] [text-wrap:balance]">
+            className="max-w-[78rem] mx-auto">
+            <blockquote className="font-modern font-bold text-[#E8294F] text-[46px] sm:text-[80px] lg:text-[clamp(88px,8vw,132px)] leading-[0.98] tracking-[-0.045em] [text-wrap:balance] [text-shadow:0_2px_30px_rgba(0,0,0,0.35)]">
               “A church for all nations, going to all the nations.”
             </blockquote>
-            <figcaption className="mt-5 pl-6 sm:pl-10 font-sans font-bold uppercase tracking-[0.3em] text-[11px] sm:text-[12px] text-white/75">
+            <figcaption className="mt-6 sm:mt-8 font-sans font-bold uppercase tracking-[0.3em] text-[11px] sm:text-[12px] text-white/75">
               Waterbury, CT, USA
             </figcaption>
           </motion.figure>
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.7, ease: EASE }}
-            className="mt-8 sm:mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <div className="flex flex-wrap gap-3">
+            className="mt-9 sm:mt-11 flex flex-col items-center gap-5">
+            <div className="flex flex-wrap justify-center gap-3">
               <Link to="/plan-your-visit" className="btn-red">Plan your visit</Link>
               <Link to="/watch" className="btn-ghost-light bg-white/10">Watch online</Link>
             </div>
@@ -47,8 +47,8 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <div className="relative w-full px-5 sm:px-8 lg:px-12 pb-6 sm:pb-8 flex flex-wrap justify-between gap-x-6 gap-y-2 font-sans font-bold uppercase tracking-[0.3em] text-[10px] sm:text-[12px] text-white/80">
-          <a href={church.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white sm:ml-auto">1245 Thomaston Avenue, Waterbury</a>
+        <div className="relative w-full px-5 sm:px-8 lg:px-12 pb-6 sm:pb-8 flex flex-wrap justify-center gap-x-6 gap-y-2 font-sans font-bold uppercase tracking-[0.3em] text-[10px] sm:text-[12px] text-white/80">
+          <a href={church.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">1245 Thomaston Avenue, Waterbury</a>
         </div>
       </section>
 
