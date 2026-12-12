@@ -5,6 +5,7 @@ import { church, coreValues, ministries, events } from "../data/church";
 import { Container, EASE, MaskLine, PhotoSlot, rise } from "../components/ui";
 import { formatDate } from "../lib/dates";
 import HeroVideo from "../components/HeroVideo";
+import { HeroButtons, InfoStrip } from "../components/home/HeroParts";
 
 const firstSunday = [
   { step: "Arrive", text: "Park in the church lot and come in through the main entrance at 1245 Thomaston Avenue." },
@@ -20,35 +21,24 @@ export default function Home() {
   return (
     <div className="bg-white text-ink">
       {/* ── Hero ── */}
-      <section className="relative min-h-[560px] h-[100svh] flex flex-col overflow-hidden bg-ink-night text-white">
+      <section className="relative h-[100svh] min-h-[600px] flex flex-col overflow-hidden bg-ink-night text-white">
         <HeroVideo />
-        <div className="absolute inset-0 bg-black/50" />
-
-        <div className="relative flex-1 flex flex-col justify-center items-center text-center w-full px-5 sm:px-8 lg:px-12 pt-[110px] pb-8">
-          <h1 className="sr-only">House of Prayer Church, Waterbury, Connecticut</h1>
-          <motion.figure initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.5, ease: EASE }}
-            className="max-w-[78rem] mx-auto">
-            <blockquote className="font-modern font-bold text-[#E8294F] text-[46px] sm:text-[80px] lg:text-[clamp(88px,8vw,132px)] leading-[0.98] tracking-[-0.045em] [text-wrap:balance] [text-shadow:0_2px_30px_rgba(0,0,0,0.35)]">
-              “A church for all nations, going to all the nations.”
-            </blockquote>
-            <figcaption className="mt-6 sm:mt-8 font-sans font-bold uppercase tracking-[0.3em] text-[11px] sm:text-[12px] text-white/75">
-              Waterbury, CT, USA
-            </figcaption>
-          </motion.figure>
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.7, ease: EASE }}
-            className="mt-9 sm:mt-11 flex flex-col items-center gap-5">
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link to="/plan-your-visit" className="btn-red">Plan your visit</Link>
-              <Link to="/watch" className="btn-ghost-light bg-white/10">Watch online</Link>
-            </div>
-            <p className="font-sans font-bold uppercase tracking-[0.3em] text-[10px] sm:text-[12px] text-white/70">
-              Join us Sundays at 9:00 and 11:15 AM
-            </p>
-          </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent" />
+        <div className="relative flex-1 flex flex-col justify-center px-5 sm:px-8 lg:px-12 pt-[120px] pb-8">
+          <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
+            className="headline text-[64px] sm:text-[110px] lg:text-[clamp(120px,10.5vw,180px)]">
+            <span className="sr-only">House of Prayer Church, Waterbury, Connecticut: </span>
+            <span aria-hidden="true">House of Prayer</span>
+          </motion.h1>
+          <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.4, ease: EASE }}
+            className="serif mt-6 text-[30px] sm:text-[44px] lg:text-[54px] leading-[1.1] tracking-[-0.02em] max-w-[44rem]">
+            A church for <span className="accent text-[#E0405E]">all</span> nations, going to <span className="accent text-[#E0405E]">all</span> the nations.
+          </motion.p>
+          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.6, ease: EASE }}
+            className="mt-9"><HeroButtons /></motion.div>
         </div>
-
-        <div className="relative w-full px-5 sm:px-8 lg:px-12 pb-6 sm:pb-8 flex flex-wrap justify-center gap-x-6 gap-y-2 font-sans font-bold uppercase tracking-[0.3em] text-[10px] sm:text-[12px] text-white/80">
-          <a href={church.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">1245 Thomaston Avenue, Waterbury</a>
+        <div className="relative bg-black/55 backdrop-blur-sm border-t border-white/10">
+          <div className="px-5 sm:px-8 lg:px-12 py-5 pr-16 flex items-center"><InfoStrip /></div>
         </div>
       </section>
 

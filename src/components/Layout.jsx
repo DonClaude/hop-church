@@ -18,11 +18,11 @@ const menu = [
 // Emblem + "HOUSE OF PRAYER / CHURCH", set like the HOP Worship wordmark.
 // Emblem + "House of / PRAYER / — CHURCH —", lettered like the logo on houseofprayer.org
 // (Open Sans Light, Oswald Light, Open Sans SemiBold).
-function Logo({ light = false, onClick }) {
+function Logo({ light = false, hideName = false, onClick }) {
   return (
     <Link to="/" onClick={onClick} className="flex items-center gap-3 sm:gap-3.5 flex-shrink-0" aria-label="House of Prayer Church, home">
       <img src={LOGO_URL} alt="" className="w-11 h-11 sm:w-[52px] sm:h-[52px] object-contain" />
-      <span className="inline-flex flex-col items-stretch leading-none" aria-hidden="true">
+      <span className={`inline-flex flex-col items-stretch leading-none transition-[opacity,transform] duration-300 ${hideName ? "opacity-0 -translate-x-2 pointer-events-none" : "opacity-100 translate-x-0"}`} aria-hidden="true">
         <span className="font-['Open_Sans_Variable'] font-light text-[15px] sm:text-[17px] leading-none tracking-[0.005em]">House of</span>
         <span className="font-['Oswald_Variable'] font-light text-[24px] sm:text-[28px] leading-[0.95] tracking-[0.02em] -mt-[1px]">PRAYER</span>
         <span className="flex items-center gap-1.5 mt-[2px]">
@@ -91,11 +91,17 @@ export default function Layout({ children }) {
       >
         <div className="px-5 sm:px-8 lg:px-12">
           <div className="flex items-center justify-between h-[84px]">
-            <Logo light={overPhoto} />
+            <Logo light={overPhoto} hideName={overPhoto} />
+            <nav className="hidden lg:flex items-center gap-8" aria-label="Main">
+              {[["About", "/about"], ["Ministries", "/ministries"], ["Watch", "/watch"], ["Events", "/events"], ["Give", "/give"]].map(([l, to]) => (
+                <Link key={to} to={to} className={`text-[15px] font-semibold transition-colors ${overPhoto ? "text-white/90 hover:text-white" : "text-ink/80 hover:text-oxblood"} ${isActive(to) ? "underline underline-offset-8 decoration-2 decoration-oxblood" : ""}`}>{l}</Link>
+              ))}
+              <Link to="/plan-your-visit" className="btn-red min-h-[44px] py-2.5 px-5 text-[13px]">Plan your visit</Link>
+            </nav>
             <button
               ref={openBtn}
               onClick={() => setOpen(true)}
-              className="-mr-2 w-12 h-12 flex items-center justify-center"
+              className="lg:hidden -mr-2 w-12 h-12 flex items-center justify-center"
               aria-label="Open menu"
               aria-expanded={open}
               aria-controls="site-menu"
@@ -123,7 +129,7 @@ export default function Layout({ children }) {
           >
             <div className="w-full px-5 sm:px-8 lg:px-12 flex items-center justify-between h-[84px] flex-shrink-0">
               <Logo onClick={() => setOpen(false)} />
-              <button ref={closeBtn} onClick={() => setOpen(false)} className="-mr-2 w-12 h-12 flex items-center justify-center" aria-label="Close menu">
+              <button ref={closeBtn} onClick={() => setOpen(false)} className="lg:hidden -mr-2 w-12 h-12 flex items-center justify-center" aria-label="Close menu">
                 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 2l16 16M18 2L2 18" /></svg>
               </button>
             </div>
