@@ -148,7 +148,7 @@ export default function Home() {
       <section className="bg-white py-24 md:py-32">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
-            <h2 className="h-sec text-[40px] sm:text-[52px] max-w-[40rem]">There's a place for you to <span className="accent text-oxblood">belong</span></h2>
+            <h2 className="h-sec text-[40px] sm:text-[52px] max-w-[40rem]">Ten ministries, <span className="accent text-oxblood">all</span> week long</h2>
             <Link to="/ministries" className="link-cta">All ministries <ArrowRight className="w-4 h-4" /></Link>
           </div>
           <div className="grid lg:grid-cols-12 gap-5">
