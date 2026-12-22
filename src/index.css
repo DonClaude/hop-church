@@ -34,6 +34,16 @@
     letter-spacing: -0.02em;
     font-stretch: normal;
   }
+  /* Section headlines: sentence case, moderate size (giant caps live only in the hero) */
+  .h-sec {
+    font-family: "Archivo Variable", "Hanken Grotesk Variable", sans-serif;
+    font-weight: 600;
+    font-stretch: 88%;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  .lede { @apply text-[18px] leading-[1.7] text-stone-600; }
   .serif { font-family: "Newsreader Variable", Georgia, serif; font-optical-sizing: auto; }
   .eyebrow { @apply text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500; }
 

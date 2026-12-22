@@ -1,50 +1,71 @@
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { ministries } from "../data/church";
-import { Container, PageHero, PhotoSlot, rise } from "../components/ui";
+import { church, ministries } from "../data/church";
+import { Container, PageHero, Photo, PhotoSlot } from "../components/ui";
+
+// Card sizes vary so the page isn't a grid of identical boxes.
+const layout = {
+  Worship: "lg:col-span-8",
+  Prayer: "lg:col-span-4",
+  "Bread of Life": "lg:col-span-8",
+  "Women's Ministry": "lg:col-span-4",
+  "Men's Ministry": "lg:col-span-4",
+  Family: "lg:col-span-4",
+};
+
+function Ministry({ m }) {
+  const big = m.name === "Worship";
+  const href = m.link || null;
+  const contact = `mailto:${church.email}?subject=${encodeURIComponent(m.name)}`;
+  return (
+    <article className={`group flex flex-col bg-white ${layout[m.name] || "lg:col-span-4"}`}>
+      {m.photo ? (
+        <Photo name={m.photo} alt={`${m.name} at House of Prayer`} className={big ? "aspect-[16/10]" : m.name === "Prayer" ? "aspect-[4/3] lg:aspect-[4/5]" : "aspect-[4/3]"} imgClass="transition-transform duration-700 group-hover:scale-[1.03]" />
+      ) : (
+        <PhotoSlot label={`${m.name}: a photo of this ministry in action`} className={m.name === "Bread of Life" ? "aspect-[4/3] lg:aspect-[16/7]" : "aspect-[4/3]"} />
+      )}
+      <div className="p-6 sm:p-7 flex-1 flex flex-col">
+        <h2 className={`h-sec ${big ? "text-[34px]" : "text-[26px]"}`}>{m.name}</h2>
+        <p className="mt-3 text-[17px] leading-[1.65] text-stone-600 flex-1">{m.text}</p>
+        <p className="mt-5 text-[15px]"><span className="font-semibold">When: </span><span className="text-stone-600">{m.when || "Call the church office for times"}</span></p>
+        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-semibold">
+          {href && <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-oxblood hover:underline underline-offset-4">Learn more <ArrowUpRight className="w-4 h-4" /></a>}
+          <a href={contact} className="inline-flex items-center gap-1 hover:text-oxblood">Contact <ArrowRight className="w-4 h-4" /></a>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function Ministries() {
   return (
     <>
       <PageHero
-        eyebrow="Ministries"
-        lines={["Find your", <span key="a" className="accent text-oxblood">place.</span>]}
-        intro="Ten ministries for prayer, worship, men, women, families and our neighbors across Waterbury."
+        title={<>Ten ways to grow, serve and <span className="accent text-oxblood">belong</span></>}
+        intro="From the prayer center to the food pantry, there's a ministry meeting most days of the week. Pick one and come once; the people there will take it from there."
+        photo="singer-red-blazer"
+        photoAlt="A worship leader in a red blazer singing with the team behind her"
+        photoPos="50% 30%"
       />
 
-      <section className="py-24 md:py-36">
+      <section className="bg-cream pb-24 md:pb-32">
         <Container>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-16">
-            {ministries.map((m, i) => {
-              const Card = m.link ? "a" : "div";
-              return (
-                <motion.div key={m.name} {...rise((i % 3) * 0.08)}>
-                  <Card {...(m.link ? { href: m.link, target: "_blank", rel: "noopener noreferrer" } : {})} className="group block">
-                    <div className="overflow-hidden"><PhotoSlot label={m.name} className="aspect-[4/3] transition-transform duration-700 ease-out group-hover:scale-[1.03]" /></div>
-                    <div className="mt-5 pt-5 border-t-2 border-ink flex items-start justify-between gap-4">
-                      <h2 className="headline text-[34px] md:text-[40px] transition-colors group-hover:text-oxblood">{m.name}</h2>
-                      {m.link && <ArrowUpRight className="w-6 h-6 mt-1 shrink-0 text-stone-400 transition-all group-hover:text-oxblood group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />}
-                    </div>
-                    <p className="mt-3 text-[16px] leading-[1.6] text-stone-600">{m.text}</p>
-                  </Card>
-                </motion.div>
-              );
-            })}
+          <div className="grid lg:grid-cols-12 gap-5">
+            {ministries.map((m) => <Ministry key={m.name} m={m} />)}
           </div>
         </Container>
       </section>
 
-      <section className="bg-paper-deep py-24 md:py-32">
+      <section className="bg-white py-20 md:py-28">
         <Container>
-          <div className="grid lg:grid-cols-12 gap-8 items-end">
-            <motion.h2 {...rise()} className="lg:col-span-8 headline text-[52px] sm:text-[80px] lg:text-[96px]">
-              Not sure where to <span className="accent text-oxblood">start?</span>
-            </motion.h2>
-            <motion.div {...rise(0.1)} className="lg:col-span-4">
-              <p className="text-[17px] leading-[1.6] text-stone-600 mb-8">Come on a Sunday and ask a greeter. They'll introduce you to the ministry leaders.</p>
-              <Link to="/plan-your-visit" className="btn-red">Plan your visit <ArrowRight className="w-4 h-4" /></Link>
-            </motion.div>
+          <div className="grid lg:grid-cols-12 gap-y-8 lg:gap-x-16 items-center">
+            <h2 className="lg:col-span-6 serif text-[34px] sm:text-[44px] leading-[1.12] tracking-[-0.02em]">
+              Not sure where you fit? Ask a greeter on Sunday and they'll <span className="accent text-oxblood">introduce</span> you.
+            </h2>
+            <div className="lg:col-span-5 lg:col-start-8 flex flex-wrap gap-3">
+              <Link to="/plan-your-visit" className="btn-red">Plan your visit</Link>
+              <a href={church.phoneHref} className="btn-ghost">Call {church.phone}</a>
+            </div>
           </div>
         </Container>
       </section>

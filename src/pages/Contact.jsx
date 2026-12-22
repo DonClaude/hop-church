@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { church, buildings } from "../data/church";
-import { Container, PageHero, rise } from "../components/ui";
+import { Container, PageHero, Photo } from "../components/ui";
 import { sendForm } from "../lib/forms";
 
 const topics = ["General question", "Prayer request", "Ministries", "Giving"];
@@ -10,7 +9,7 @@ const topics = ["General question", "Prayer request", "Ministries", "Giving"];
 function ContactForm() {
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
-  const [topic, setTopic] = useState(topics[0]);
+  const [topic, setTopic] = useState(() => (typeof window !== "undefined" && window.location.hash === "#prayer" ? "Prayer request" : topics[0]));
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -31,7 +30,7 @@ function ContactForm() {
   if (status !== "idle" && status !== "sending") {
     return (
       <div className="py-10">
-        <p className="headline text-[48px]">{status === "sent" ? <>Thank <span className="accent text-oxblood">you.</span></> : <>One more <span className="accent text-oxblood">step.</span></>}</p>
+        <p className="h-sec text-[36px]">{status === "sent" ? <>Thank <span className="accent text-oxblood">you</span></> : <>One more <span className="accent text-oxblood">step</span></>}</p>
         <p className="mt-4 text-stone-600 max-w-sm">{status === "sent" ? "Your message is on its way to the church office." : "Your email app opened with your message filled in. Press send."}</p>
       </div>
     );
@@ -68,55 +67,57 @@ export default function Contact() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
-        lines={["Say", <span key="a" className="accent text-oxblood">hello.</span>]}
-        intro={`Call ${church.phone} or email ${church.email}. The church office is open ${church.officeHours.replace("Tuesday to Thursday", "Tuesday to Thursday,")}.`}
+        title={<>We'd love to hear from <span className="accent text-oxblood">you</span></>}
+        intro={`Call ${church.phone} or email ${church.email}. The church office is open Tuesday to Thursday, 9:00 AM to 4:00 PM.`}
       />
 
-      <section className="py-24 md:py-36">
+      <section className="bg-cream pb-24 md:pb-32">
         <Container>
-          <div className="grid lg:grid-cols-12 gap-y-14 lg:gap-x-14">
-            <div className="lg:col-span-5">
-              <motion.h2 {...rise()} className="headline text-[56px] sm:text-[80px] lg:text-[96px]">Church <span className="accent text-oxblood">office.</span></motion.h2>
-              <motion.dl {...rise(0.1)} className="mt-10 border-t-2 border-ink">
+          <div className="grid lg:grid-cols-12 gap-y-10 lg:gap-x-10">
+            <div className="lg:col-span-5 space-y-5">
+              <dl className="bg-white p-7 sm:p-9">
                 {[
                   { label: "Phone", value: church.phone, href: church.phoneHref },
                   { label: "Email", value: church.email, href: `mailto:${church.email}` },
-                  { label: "Hours", value: church.officeHours },
+                  { label: "Office hours", value: church.officeHours },
+                  { label: "Sundays", value: "1245 Thomaston Avenue, Waterbury, CT 06704" },
                   { label: "Mail", value: "1263 Thomaston Avenue, Waterbury, CT 06704" },
                 ].map(({ label, value, href }) => (
-                  <div key={label} className="grid grid-cols-[5.5rem_1fr] gap-4 py-5 border-b border-ink/15">
-                    <dt className="text-[12px] font-bold uppercase tracking-[0.16em] text-stone-500 pt-1">{label}</dt>
-                    <dd className="text-[17px] font-semibold break-words">{href ? <a href={href} className="hover:text-oxblood">{value}</a> : value}</dd>
+                  <div key={label} className="py-4 border-b border-ink/10 last:border-0">
+                    <dt className="text-[14px] text-stone-500">{label}</dt>
+                    <dd className="mt-0.5 text-[18px] font-semibold break-words">{href ? <a href={href} className="hover:text-oxblood">{value}</a> : value}</dd>
                   </div>
                 ))}
-              </motion.dl>
+              </dl>
+              <Photo name="arms-open-crowd" alt="A woman worshiping with her arms open wide" className="aspect-[4/3] hidden lg:block" pos="40% 40%" />
             </div>
-            <motion.div {...rise(0.1)} className="lg:col-span-7">
-              <h3 className="headline text-[36px] md:text-[44px] mb-8">Send a message or prayer request</h3>
+            <div id="prayer" className="lg:col-span-7 bg-white p-7 sm:p-10 scroll-mt-28">
+              <h2 className="h-sec text-[30px] sm:text-[36px]">Send a message or prayer request</h2>
+              <p className="mt-3 mb-8 text-[17px] text-stone-600">Prayer requests go to our prayer team and stay private.</p>
               <ContactForm />
-            </motion.div>
+            </div>
           </div>
         </Container>
       </section>
 
-      <section className="bg-paper-deep py-24 md:py-36">
+      <section className="bg-white py-24 md:py-32">
         <Container>
-          <div className="grid lg:grid-cols-12 gap-y-12 lg:gap-x-14">
+          <div className="grid lg:grid-cols-12 gap-y-10 lg:gap-x-16">
             <div className="lg:col-span-5">
-              <motion.h2 {...rise()} className="headline text-[56px] sm:text-[80px] lg:text-[96px]">Our <span className="accent text-oxblood">campus.</span></motion.h2>
-              <motion.div {...rise(0.1)} className="mt-10 border-t-2 border-ink">
+              <h2 className="h-sec text-[36px] sm:text-[48px]">Finding us on Thomaston Avenue</h2>
+              <ul className="mt-8 border-t-2 border-ink">
                 {buildings.map((b) => (
-                  <div key={b.name} className="py-5 border-b border-ink/15">
-                    <p className="headline text-[26px]">{b.name}</p>
-                    <p className="text-[15px] text-stone-600 mt-1">{b.address} · {b.use}</p>
-                  </div>
+                  <li key={b.name} className="py-5 border-b border-ink/10">
+                    <p className="font-semibold text-[18px]">{b.name}</p>
+                    <p className="text-[16px] text-stone-600 mt-1">{b.address} · {b.use}</p>
+                  </li>
                 ))}
-              </motion.div>
+              </ul>
+              <a href={church.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-ink mt-8">Get directions</a>
             </div>
-            <motion.div {...rise(0.1)} className="lg:col-span-7 border-2 border-ink min-h-[420px]">
-              <iframe title="Map to House of Prayer Church" src={church.mapEmbed} className="w-full h-full min-h-[420px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-            </motion.div>
+            <div className="lg:col-span-7 bg-cream-deep min-h-[420px]">
+              <iframe title="Map to House of Prayer Church" src={church.mapEmbed} className="w-full h-full min-h-[420px] border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            </div>
           </div>
         </Container>
       </section>

@@ -88,18 +88,19 @@ export const history = [
   { year: "2020", text: "Alpha Ministries opens, helping men and women find freedom from addiction." },
 ];
 
+// CONFIRM: "when" (meeting times) for each ministry; empty ones tell people to ask the office.
 const OLD = "https://houseofprayer.org";
 export const ministries = [
-  { name: "Prayer", text: "Prayer is at the center of everything we do. Join us in the prayer center or send us a request.", link: `${OLD}/prayer/` },
-  { name: "Worship", text: "Our vocalists, musicians and production team lead us into God's presence every Sunday.", link: "https://hopworship.com" },
-  { name: "Men's Ministry", text: "Men growing in faith, friendship and leadership at home and in the community.", link: `${OLD}/mens-ministry/` },
-  { name: "Women's Ministry", text: "Women encouraging one another through Bible study, prayer and fellowship.", link: `${OLD}/womens-ministry/` },
-  { name: "Family", text: "Helping families build homes centered on Christ.", link: `${OLD}/family/` },
-  { name: "Singles Ministry", text: "Community and connection for singles in every season of life.", link: `${OLD}/singles-ministry/` },
-  { name: "Equipping", text: "Classes and training that help you grow and discover how God made you to serve.", link: `${OLD}/equipping/` },
-  { name: "Missions", text: "Supporting the work of the Gospel across the nations.", link: `${OLD}/missions/` },
-  { name: "Alpha Ministries", text: "A Christ-centered discipleship home helping men and women find freedom from addiction.", link: `${OLD}/alpha-ministries/` },
-  { name: "Bread of Life", text: "Our food pantry provides free groceries to families in need across Waterbury.", link: "" },
+  { name: "Prayer", photo: "prayer-circle", when: "", text: "Prayer is at the center of everything we do. Join us in the prayer center or send us a request.", link: `${OLD}/prayer/` },
+  { name: "Worship", photo: "choir-dancers-wide", when: "Sundays, and rehearsals through the week", text: "Our vocalists, musicians and production team lead us into God's presence every Sunday.", link: "https://hopworship.com" },
+  { name: "Men's Ministry", photo: "man-worship-crowd", when: "", text: "Men growing in faith, friendship and leadership at home and in the community.", link: `${OLD}/mens-ministry/` },
+  { name: "Women's Ministry", photo: "tambourine-joy", when: "", text: "Women encouraging one another through Bible study, prayer and fellowship.", link: `${OLD}/womens-ministry/` },
+  { name: "Family", photo: "dancer-choir", when: "", text: "Helping families build homes centered on Christ.", link: `${OLD}/family/` },
+  { name: "Singles Ministry", when: "", text: "Community and connection for singles in every season of life.", link: `${OLD}/singles-ministry/` },
+  { name: "Equipping", when: "", text: "Classes and training that help you grow and discover how God made you to serve.", link: `${OLD}/equipping/` },
+  { name: "Missions", when: "", text: "Supporting the work of the Gospel across the nations.", link: `${OLD}/missions/` },
+  { name: "Alpha Ministries", when: "", text: "A Christ-centered discipleship home helping men and women find freedom from addiction.", link: `${OLD}/alpha-ministries/` },
+  { name: "Bread of Life", when: "", text: "Our food pantry provides free groceries to families in need across Waterbury.", link: "" },
 ];
 
 export const nav = [

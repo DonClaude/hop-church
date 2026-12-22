@@ -1,48 +1,79 @@
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { church } from "../data/church";
-import { Container, PageHero, PhotoSlot, rise } from "../components/ui";
+import { Container, PageHero, Photo } from "../components/ui";
+
+// True on Sundays from 8:55 to 11:00 AM Eastern, when the first service is streaming.
+function useLiveNow() {
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    const check = () => {
+      const et = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+      const mins = et.getHours() * 60 + et.getMinutes();
+      setLive(et.getDay() === 0 && mins >= 535 && mins <= 660);
+    };
+    check();
+    const t = setInterval(check, 60000);
+    return () => clearInterval(t);
+  }, []);
+  return live;
+}
 
 export default function Watch() {
+  const live = useLiveNow();
   return (
     <>
       <PageHero
-        eyebrow="Watch online"
-        lines={["Worship with us", <span key="a">from <span className="accent text-oxblood">anywhere.</span></span>]}
-        intro="The 9:00 AM service streams live every Sunday on YouTube and Facebook. Past sermons stay on our YouTube channel."
+        title={<>Worship with us from <span className="accent text-oxblood">anywhere</span></>}
+        intro="The 9:00 AM service streams live every Sunday on YouTube and Facebook. Past messages stay on our YouTube channel."
       >
         <a href={church.social.youtube} target="_blank" rel="noopener noreferrer" className="btn-red">Watch on YouTube <ArrowUpRight className="w-4 h-4" /></a>
         <a href={church.social.facebook} target="_blank" rel="noopener noreferrer" className="btn-ghost">Watch on Facebook</a>
       </PageHero>
 
-      <section className="py-24 md:py-36">
+      <section className="bg-cream pb-24 md:pb-32">
         <Container>
-          {/* Swap this for a YouTube live embed: https://www.youtube.com/embed/live_stream?channel=YOUR_CHANNEL_ID */}
-          <motion.a {...rise()} href={church.social.youtube} target="_blank" rel="noopener noreferrer" className="group block relative overflow-hidden bg-ink-night">
-            <PhotoSlot label="Livestream player" dark className="aspect-video transition-transform duration-700 group-hover:scale-[1.02]" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="w-24 h-24 bg-oxblood flex items-center justify-center transition-transform group-hover:scale-105"><Play className="w-10 h-10 text-white fill-white ml-1" /></span>
-            </div>
-            <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 text-white">
-              <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-white/70 mb-2">Every Sunday · 9:00 AM Eastern</p>
-              <p className="headline text-[40px] md:text-[64px]">Live on YouTube</p>
-            </div>
-          </motion.a>
+          {/* CONFIRM: swap for the YouTube live embed once we have the channel ID:
+              https://www.youtube.com/embed/live_stream?channel=CHANNEL_ID */}
+          <a href={church.social.youtube} target="_blank" rel="noopener noreferrer" className="group block relative text-white">
+            <Photo name="pastor-worship-choir" alt="Pastor worshiping in front of the choir at a Christmas service" className="aspect-[16/9]" pos="50% 40%" imgClass="transition-transform duration-700 group-hover:scale-[1.02]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+            <span className={`absolute top-5 left-5 inline-flex items-center gap-2 px-3 py-1.5 text-[13px] font-bold uppercase tracking-[0.1em] ${live ? "bg-oxblood" : "bg-black/60"}`}>
+              <span className={`w-2 h-2 rounded-full ${live ? "bg-white animate-pulse" : "bg-white/60"}`} aria-hidden="true" />
+              {live ? "Live now" : "Live Sundays at 9:00 AM"}
+            </span>
+            <span className="absolute inset-0 flex items-center justify-center">
+              <span className="w-20 h-20 sm:w-24 sm:h-24 bg-oxblood flex items-center justify-center transition-colors group-hover:bg-oxblood-deep">
+                <Play className="w-9 h-9 fill-white text-white ml-1" aria-hidden="true" />
+              </span>
+            </span>
+            <p className="absolute left-6 bottom-6 sm:left-10 sm:bottom-9 h-sec text-[28px] sm:text-[40px]">{live ? "We're live. Join in." : "Watch on YouTube"}</p>
+          </a>
         </Container>
       </section>
 
-      <section className="bg-paper-deep py-24 md:py-32">
+      <section className="bg-white py-24 md:py-32">
         <Container>
-          <div className="grid lg:grid-cols-12 gap-8 items-end">
-            <motion.h2 {...rise()} className="lg:col-span-8 headline text-[52px] sm:text-[80px] lg:text-[96px]">
-              Come in <span className="accent text-oxblood">person.</span>
-            </motion.h2>
-            <motion.div {...rise(0.1)} className="lg:col-span-4">
-              <p className="text-[17px] leading-[1.6] text-stone-600 mb-8">Services are at 9:00 and 11:15 AM at {church.mainAddress.line1}.</p>
-              <Link to="/plan-your-visit" className="btn-red">Plan your visit <ArrowRight className="w-4 h-4" /></Link>
-            </motion.div>
+          <div className="grid lg:grid-cols-12 gap-y-10 lg:gap-x-16 items-center">
+            <div className="lg:col-span-5">
+              <h2 className="h-sec text-[36px] sm:text-[48px]">Past messages</h2>
+              <p className="lede mt-6">Missed a Sunday, or want to hear one again? Every message is on our YouTube channel.</p>
+              <a href={church.social.youtube} target="_blank" rel="noopener noreferrer" className="btn-ink mt-8">Browse messages <ArrowUpRight className="w-4 h-4" /></a>
+            </div>
+            <div className="lg:col-span-7 grid grid-cols-2 gap-5">
+              <Photo name="pastor-speaking" alt="Pastor speaking to the congregation" className="aspect-[4/5]" pos="62% 40%" />
+              <Photo name="guest-orange-cap" alt="A speaker preaching with a microphone" className="aspect-[4/5] mt-12" pos="50% 30%" />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-cream py-20 md:py-24">
+        <Container>
+          <div className="flex flex-wrap items-center justify-between gap-6">
+            <p className="serif text-[30px] sm:text-[38px] leading-tight max-w-[36rem]">Even better in person. Services are at 9:00 and 11:15 AM.</p>
+            <Link to="/plan-your-visit" className="btn-red">Plan your visit</Link>
           </div>
         </Container>
       </section>

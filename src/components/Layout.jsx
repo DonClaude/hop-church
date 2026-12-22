@@ -168,26 +168,18 @@ export default function Layout({ children }) {
 
       <footer className="bg-ink-night text-white">
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="py-20 md:py-28 grid lg:grid-cols-12 gap-10 items-end border-b border-white/10">
-            <div className="lg:col-span-8">
-              <p className="headline text-[52px] sm:text-[80px] lg:text-[112px]">
-                A house of prayer
-                <br />
-                for all <span className="accent text-oxblood">nations.</span>
-              </p>
-              <p className="mt-6 text-[12px] font-bold uppercase tracking-[0.2em] text-white/50">Mark 11:17</p>
-            </div>
-            <div className="lg:col-span-4 lg:justify-self-end">
-              <Link to="/plan-your-visit" className="btn-red">
-                Plan your visit <ArrowRight className="w-4 h-4" />
-              </Link>
+          <div className="py-14 md:py-16 flex flex-wrap items-center justify-between gap-8 border-b border-white/10">
+            <Logo light />
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+              <p className="serif italic text-[22px] text-white/80">We'd love to meet you on Sunday.</p>
+              <Link to="/plan-your-visit" className="btn-red">Plan your visit <ArrowRight className="w-4 h-4" /></Link>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-8 py-14 text-[14px]">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-8 py-14 text-[15px]">
             <div className="col-span-2 md:col-span-1">
-              <p className="headline text-[26px]">House of Prayer<br /><span className="text-oxblood">Church</span></p>
-              <p className="text-white/60 mt-4 leading-6">{church.mainAddress.line1}<br />{church.mainAddress.line2}</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/50 mb-4">Visit</p>
+              <p className="text-white/80 leading-6">{church.mainAddress.line1}<br />{church.mainAddress.line2}</p>
             </div>
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/50 mb-4">Sundays</p>
@@ -213,7 +205,7 @@ export default function Layout({ children }) {
           </div>
 
           <div className="py-6 border-t border-white/10 text-[12px] text-white/50">
-            © {new Date().getFullYear()} {church.name}. An {church.denomination} church.
+            © {new Date().getFullYear()} {church.name} · Waterbury, Connecticut · A member church of the {church.denomination}
           </div>
         </div>
       </footer>
